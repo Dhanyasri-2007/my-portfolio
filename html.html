@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S. Dhanyasri | Portfolio</title>
+<style>
+:root{--bg:#f3f7f4;--card:#ffffff;--ink:#14261c;--muted:#52665b;--accent:#0f7a4f;--line:#cfdcd3}
+body.dark{--bg:#0f1a14;--card:#16251c;--ink:#e6f1ea;--muted:#9bb2a5;--accent:#4fd39a;--line:#274033}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Georgia,"Times New Roman",serif;background:var(--bg);color:var(--ink);line-height:1.7;transition:background .3s,color .3s}
+h1,h2,h3,nav,button,.tag{font-family:"Trebuchet MS",Verdana,sans-serif}
+header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:2px solid var(--accent);display:flex;align-items:center;justify-content:space-between;padding:12px 6%}
+.logo{font-weight:bold;color:var(--accent);font-family:"Trebuchet MS",sans-serif}
+nav{display:flex;gap:20px;align-items:center}
+nav a{color:var(--ink);text-decoration:none;font-size:.95rem}
+nav a:hover{color:var(--accent)}
+button{cursor:pointer;border:2px solid var(--accent);background:transparent;color:var(--accent);padding:6px 12px;border-radius:4px;font-size:.9rem}
+button:hover{background:var(--accent);color:var(--bg)}
+#menuBtn{display:none}
+section{padding:70px 6%;max-width:900px;margin:auto}
+h2{font-size:1.6rem;margin-bottom:18px;border-left:6px solid var(--accent);padding-left:12px}
+#home{padding-top:90px}
+#home h1{font-size:clamp(2.2rem,8vw,3.6rem);line-height:1.15}
+#home p{color:var(--muted);margin:14px 0 24px;max-width:520px}
+.btn{display:inline-block;background:var(--accent);color:var(--bg);padding:10px 20px;border-radius:4px;text-decoration:none;font-family:"Trebuchet MS",sans-serif}
+.card{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);padding:18px;margin-bottom:16px}
+.skills{display:flex;flex-wrap:wrap;gap:10px}
+.tag{background:var(--card);border:1px solid var(--accent);color:var(--accent);padding:6px 14px;border-radius:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+form{display:grid;gap:12px;max-width:480px}
+input,textarea{width:100%;padding:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;border-radius:4px}
+#msg{color:var(--accent);font-weight:bold;min-height:1.5em}
+footer{text-align:center;padding:24px;color:var(--muted);border-top:1px solid var(--line);font-size:.9rem}
+@media(max-width:600px){
+ #menuBtn{display:block}
+ nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--bg);flex-direction:column;padding:16px 6%;border-bottom:2px solid var(--accent)}
+ nav.open{display:flex}
+ section{padding:50px 6%}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <span class="logo">S. Dhanyasri</span>
+  <button id="menuBtn" aria-label="Menu">Menu</button>
+  <nav id="nav">
+    <a href="#home">Home</a>
+    <a href="#about">About Me</a>
+    <a href="#education">Education</a>
+    <a href="#skills">Technical Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+    <button id="themeBtn">Dark mode</button>
+  </nav>
+</header>
+
+<section id="home">
+  <h1>Hi, I'm S. Dhanyasri</h1>
+  <p>Electronics and Communication Engineering student who writes Python and enjoys learning how technology works.</p>
+  <a class="btn" href="#contact">Contact me</a>
+</section>
+
+<section id="about">
+  <h2>About Me</h2>
+  <p>I am a final-year-style ECE student at VSB College of Engineering Technical Campus. I am learning Python and web development, and I am doing an internship to build real projects. I like solving problems step by step.</p>
+</section>
+
+<section id="education">
+  <h2>Education</h2>
+  <div class="card">
+    <h3>B.E. Electronics and Communication Engineering</h3>
+    <p>VSB College of Engineering Technical Campus</p>
+  </div>
+</section>
+
+<section id="skills">
+  <h2>Technical Skills</h2>
+  <div class="skills">
+    <span class="tag">Python</span>
+    <span class="tag">HTML</span>
+    <span class="tag">CSS</span>
+    <span class="tag">JavaScript (basics)</span>
+  </div>
+</section>
+
+<section id="projects">
+  <h2>Projects</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Personal Portfolio Website</h3>
+      <p>This website, built with HTML, CSS and JavaScript during my internship.</p>
+    </div>
+    <div class="card">
+      <h3>Python Mini Project</h3>
+      <p>Add your own Python project here (for example a calculator or a quiz program).</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <h2>Contact</h2>
+  <p style="margin-bottom:14px">Email: <a style="color:var(--accent)" href="mailto:sridhanya060985@gmail.com">sridhanya060985@gmail.com</a></p>
+  <form id="contactForm">
+    <input type="text" id="name" placeholder="Your name" required>
+    <input type="email" id="email" placeholder="Your email" required>
+    <textarea id="message" rows="4" placeholder="Your message" required></textarea>
+    <button type="submit">Send message</button>
+    <p id="msg"></p>
+  </form>
+</section>
+
+<footer>© 2026 S. Dhanyasri</footer>
+
+<script>
+const nav = document.getElementById('nav');
+document.getElementById('menuBtn').addEventListener('click', () => nav.classList.toggle('open'));
+nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
+
+const themeBtn = document.getElementById('themeBtn');
+themeBtn.addEventListener('click', () => {
+  document.body.classList.toggle('dark');
+  themeBtn.textContent = document.body.classList.contains('dark') ? 'Light mode' : 'Dark mode';
+});
+
+document.getElementById('contactForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const n = document.getElementById('name').value;
+  document.getElementById('msg').textContent = 'Thank you, ' + n + '! Your message was received.';
+  e.target.reset();
+});
+</script>
+</body>
+</html>
